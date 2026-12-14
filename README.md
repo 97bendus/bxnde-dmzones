@@ -4,7 +4,7 @@
 
 **DM zones with robberies — guards, blocked exits, a no-return rule, TOP 3 killers and server-wide infinite stamina.**
 
-![version](https://img.shields.io/badge/version-2.0.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+![version](https://img.shields.io/badge/version-2.0.1-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
 
 </div>
 
@@ -23,7 +23,7 @@ DM zones with robberies: start a robbery at a point, survive until the timer end
 - **Side panel**: factions (gang, job) in the zone with member counts, state and timer. Players can hide it with `/toghud`.
 - **TOP 3** killers per zone (kills during robberies).
 - **Player tablet** (`/teruletek`): every zone with state, countdown, reward, guards, last robbery and TOP 3, waypoint button.
-- **Infinite stamina**: everywhere (every player, whole server), only in zones, or off. Very light: one refill every 400 ms, no per-frame loop.
+- **Infinite stamina**: everywhere (every player, whole server), only in zones, or off. Refills every frame only while running, swimming or climbing (smooth full-speed sprint), every 250 ms otherwise.
 - In-game settings panel (`/dmzonaconfig`) with zone editor, admin actions (test start, stop, clear cooldown, clear TOP 3) and step-by-step tutorial.
 - 15 languages.
 

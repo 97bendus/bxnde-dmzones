@@ -4,7 +4,7 @@
 
 **DM zones with robberies — guards, blocked exits, a no-return rule, TOP 3 killers and server-wide infinite stamina.**
 
-![version](https://img.shields.io/badge/version-2.0.5-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+![version](https://img.shields.io/badge/version-2.0.7-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
 
 </div>
 
@@ -28,22 +28,36 @@ DM zones with robberies: start a robbery at a point, survive until the timer end
 - 15 languages.
 
 ## Requirements
-
 - [oxmysql](https://github.com/overextended/oxmysql)
-- bxnde-bridge >= 0.16.0 (framework, inventory, notify, points, dispatch)
+- bxnde-bridge 0.19.0 or newer
+- A framework: QBCore, Qbox, ESX or qs-core
+- Optional: bxnde-interface (the bxnde look for notifications, menus, key hints...)
 
 ## Installation
 
-1. Put the `bxnde-dmzones` folder in your resources.
-2. `server.cfg`:
-   ```
+1. **Download** `bxnde-dmzones` from the [Cfx.re portal](https://portal.cfx.re/assets/granted-assets) (Granted assets) and unzip it.
+2. **Put the folder** in your resources, for example `resources/[bxnde]/bxnde-dmzones`. Keep the folder name `bxnde-dmzones`: exports and events use it.
+3. **Install bxnde-bridge** 0.19.0 or newer (free, it connects the script to your framework, inventory, notify...) and [oxmysql](https://github.com/overextended/oxmysql) if you have not yet.
+4. **server.cfg**: start it after oxmysql, your framework, your inventory and bxnde-bridge:
+   ```cfg
    ensure oxmysql
+   ensure qb-core              # your framework: qb-core / qbx_core / es_extended / qs-core
+   ensure ox_inventory         # your inventory (any supported one)
    ensure bxnde-bridge
+   ensure bxnde-interface      # optional: the bxnde UI
    ensure bxnde-dmzones
    ```
-3. In game: `/dmzonaconfig`. Five sample zones are created on the first start.
+5. **Permissions**: the settings panel opens for players with the `command` ACE (usually admins); the `bxnde-dmzones.admin` ACE always has full access:
+   ```cfg
+   add_ace group.admin command allow
+   add_principal identifier.fivem:1234567 group.admin   # you
+   ```
+   Who can do what is then set in game. Locked out? Server console: `bxnde-dmzones:resetperms`.
+6. **Start the server.** No SQL import: the `bxnde_dmzones_*` tables are created automatically. The console shows `[bxnde-dmzones] started (v2.0.7)`.
+7. **Set it up in game**:
+   - `/dmzonaconfig`: five sample zones are made on the first start; move them, set rewards and guards.
 
-No SQL import is needed, the `bxnde_dmzones_*` tables are created automatically. Settings of version 1.x (`bxnde_dmzones_config`) are converted on the first start; zones and stats are kept.
+**Updating**: download the new version, replace the `bxnde-dmzones` folder and restart it. Settings and data stay in the database (older data is converted on the first start). The server console tells you when an update is out.
 
 ## Commands
 
@@ -125,6 +139,10 @@ AddEventHandler('bxnde-dmzones:client:enteredZone', function(zoneId) end)
 AddEventHandler('bxnde-dmzones:client:leftZone', function(zoneId) end)
 AddEventHandler('bxnde-dmzones:client:deathsUpdated', function() end)
 ```
+
+## Update check
+
+A few seconds after start the resource asks the bxnde store for its newest version and prints the answer in the server console (up to date, or the versions and changes you are missing with the download link). Only the resource name and the running version are sent. Turn it off for every bxnde resource with `set bxnde_versioncheck 0`.
 
 ---
 

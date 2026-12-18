@@ -4,7 +4,7 @@
 
 **DM zones with robberies — guards, blocked exits, a no-return rule, TOP 3 killers and server-wide infinite stamina.**
 
-![version](https://img.shields.io/badge/version-2.0.7-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+![version](https://img.shields.io/badge/version-2.1.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
 
 </div>
 
@@ -70,11 +70,29 @@ DM zones with robberies: start a robbery at a point, survive until the timer end
 
 ## Permissions
 
-By default anyone with the `command` ACE or in the groups `owner`, `superadmin`, `admin`, `god` can open the panel; this can be changed on the panel. The `bxnde-dmzones.admin` ACE always has access:
+Every action has its own rule on the **Permissions** page of the panel: ACE permissions, framework groups and jobs (`police` = every grade, `police:2` = grade 2 and up). A player matching any part of a rule may do the action. By default every rule allows the `command` ACE (older single rules are copied to every action on the first start).
+
+| Action | What it allows |
+|---|---|
+| `config` | Open and save the settings window. |
+| `zones` | Create, save and delete zones. |
+| `control` | Stop a robbery, reset cooldown and stats, test start. |
+
+The `bxnde-dmzones.admin` ACE and the server console may always do everything. `bxnde-dmzones:resetperms` (server console) restores the defaults.
 
 ```
 add_ace group.admin bxnde-dmzones.admin allow
 ```
+
+## Security
+
+Every request from a client is checked by the server before it runs (settings on the **Security** page):
+
+- session token per player on every callback and server event
+- rate limit per player and smallest gap per request type (spam)
+- payload checks: types, size, nesting, numbers
+- unknown requests, wrong tokens and actions without any permission are violations
+- violations are logged to the console, fire `bxnde-dmzones:server:violation` (src, kind, detail, count) and the `OnSecurityViolation` hook, and kick the player after a number of them (default 5 in 10 minutes)
 
 ## Customisation
 
@@ -86,6 +104,7 @@ add_ace group.admin bxnde-dmzones.admin allow
 | `Custom.OnRobberyStarted(zone, src)` | server | after a robbery started |
 | `Custom.OnRobberyEnded(zone, success, survivors, reason)` | server | reason: `time`, `stopped`, `left`, `deleted` |
 | `Custom.GetFaction(src)` | server | name shown in the side panel; `nil` = gang, then job |
+| `Custom.OnSecurityViolation(src, kind, detail, count)` | server | after a security violation (kind: `token`, `rate`, `payload`, `unknown`, `permission`) |
 
 ## Server exports
 
